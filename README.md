@@ -56,3 +56,7 @@ python -m unittest
 - "Operator kills" are kills the feed credits to the Operator.
 - One position per holder per time window per round: the last one seen in that window.
 - Loadout value is the team's total at the end of freeze time.
+
+## License
+
+The source code is MIT licensed (see `LICENSE`). The license does not cover GRID esports data, which is not included in this repository and has its own terms.
