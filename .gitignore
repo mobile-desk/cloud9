@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 *.egg-info/
 demo/
+.idea/workspace.xml

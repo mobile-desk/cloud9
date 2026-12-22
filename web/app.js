@@ -39,6 +39,8 @@ function render(data) {
     r.holders.filter((h) => player === ALL || h.name === player).map((h) => ({ ...h, round: r }))
   );
   const armed = new Set(holds.map((h) => h.round)).size;
+  // The filters are hidden in print, so the brief states them.
+  $("context").textContent = `${team} · ${map} · Side: ${side} · Player: ${player} · Map positions: ${bucket}`;
 
   const byPlayer = new Map();
   for (const h of holds) {

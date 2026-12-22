@@ -16,6 +16,7 @@ h1, h2, .stat b { font-stretch: condensed; }
 h1 { font-size: 30px; line-height: 1.1; margin: 0; border-left: 6px solid var(--accent); padding-left: 12px; }
 h2 { font-size: 19px; }
 h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--accent); }
+#context { display: none; font-weight: 600; }
 #notice { background: var(--panel); border-left: 4px solid #e8b339; padding: 8px 12px; }
 form { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
@@ -42,6 +43,7 @@ th { font-size: 12px; color: var(--muted); border-bottom-color: var(--accent); }
   :root { color-scheme: light; --bg: #fff; --panel: #f4f4f4; --line: #ccc; --text: #111; --muted: #555; }
   body { padding: 0; }
   form, button { display: none; }
+  #context { display: block; }
   .stat { clip-path: none; }
   canvas, .stat b, h2::before, .stat, #insights li { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
