@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operator Profiler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Operator Profiler</h1>
+    <button id="print" type="button">Print brief</button>
+  </header>
+  <p id="notice" hidden></p>
+  <form id="filters">
+    <label>Opponent <select id="team"></select></label>
+    <label>Map <select id="map"></select></label>
+    <label>Side <select id="side"></select></label>
+    <label>Player <select id="player"></select></label>
+    <label>Time after freeze <select id="bucket"></select></label>
+  </form>
+  <main>
+    <section class="stats" id="stats"></section>
+    <section>
+      <h2>Takeaways</h2>
+      <ul id="insights"></ul>
+    </section>
+    <div class="columns">
+      <section>
+        <h2>Where they set up</h2>
+        <canvas id="heat" width="600" height="600" role="img" aria-label="Heatmap of Operator positions"></canvas>
+        <p class="hint">Red squares are Operator positions, brighter where more rounds. The number is the count of rounds. Grey shows where players have walked. Sites and spawns are estimated from plants and round starts.</p>
+      </section>
+      <section>
+        <h2>Who holds it</h2>
+        <table>
+          <thead><tr><th>Player</th><th>Agent</th><th>Rounds</th><th>Operator kills</th></tr></thead>
+          <tbody id="players"></tbody>
+        </table>
+        <h2>By team loadout value</h2>
+        <table>
+          <thead><tr><th>Loadout value</th><th>Rounds with Operator</th></tr></thead>
+          <tbody id="loadout"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

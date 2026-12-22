@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1923;
+  --panel: #182531;
+  --line: #2c3d4d;
+  --text: #ece8e1;
+  --muted: #94a3b1;
+  --accent: #ff4655;
+  --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px; color: var(--text); background: var(--bg); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+h1, h2, label, th, button, .stat { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+h1, h2, .stat b { font-stretch: condensed; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0; border-left: 6px solid var(--accent); padding-left: 12px; }
+h2 { font-size: 19px; }
+h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--accent); }
+#notice { background: var(--panel); border-left: 4px solid #e8b339; padding: 8px 12px; }
+form { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+select { font: 15px system-ui, sans-serif; padding: 6px 10px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-bottom: 2px solid var(--accent); border-radius: 0; }
+button { font-size: 14px; padding: 8px 20px; border: 0; color: #0f1923; background: var(--accent); font-weight: 700; clip-path: var(--cut); cursor: pointer; }
+button:hover { background: #ff6b77; }
+select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* clip-path would hide an outline drawn outside the button */
+button:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat { background: var(--panel); border-top: 3px solid var(--accent); padding: 10px 18px 14px; min-width: 170px; clip-path: var(--cut); color: var(--muted); font-size: 13px; }
+.stat b { display: block; font-size: 40px; line-height: 1.15; color: var(--text); }
+#insights { list-style: none; padding: 0; }
+#insights li { background: var(--panel); border-left: 3px solid var(--accent); padding: 8px 14px; margin-bottom: 6px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+canvas { width: 100%; height: auto; border: 1px solid var(--line); }
+.hint { font-size: 12px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+th { font-size: 12px; color: var(--muted); border-bottom-color: var(--accent); }
+@media screen and (max-width: 600px) { .stat { flex: 1 1 100%; } }
+@media print {
+  /* A light page, so the brief does not use a page of ink. The map keeps its own dark background. */
+  :root { color-scheme: light; --bg: #fff; --panel: #f4f4f4; --line: #ccc; --text: #111; --muted: #555; }
+  body { padding: 0; }
+  form, button { display: none; }
+  .stat { clip-path: none; }
+  canvas, .stat b, h2::before, .stat, #insights li { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

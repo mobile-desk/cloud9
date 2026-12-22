@@ -1,0 +1,13 @@
+[project]
+name = "opprofiler"
+version = "0.1.0"
+description = "Operator and sniper tendency profiler for VALORANT pre-match scouting"
+requires-python = ">=3.11"
+dependencies = ["zstandard>=0.22"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["opprofiler"]

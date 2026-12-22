@@ -1,0 +1,12 @@
+# GRID data is licensed to hackathon participants only and must never be committed.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+data/
+# Output built from GRID data
+web/data.json
+
+__pycache__/
+.venv/
+*.egg-info/
+demo/
